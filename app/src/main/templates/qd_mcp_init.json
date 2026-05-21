@@ -1,0 +1,37 @@
+{
+  "id": "${QDMCP_APPLICATION_ID}",
+  "name": "青帝 MCP 示例",
+  "version": "1.0",
+  "description": "青帝出品的开源 MCP 示例项目，演示如何把一个 Xposed 子应用注入到目标进程，并在进程内对外暴露 HTTP 接口；推荐与青源助手主应用搭配使用。",
+  "author": "青帝 / QYZS",
+  "initClassName": "com.qingdi.qdunitymcp.xposed.XposedEntry",
+  "minCompatibleVersion": "1.0.0",
+
+  "http": {
+    "host": "localhost",
+    "port": 8445,
+    "protocol": "http"
+  },
+
+  "tools": [
+    {
+      "name": "api/ping",
+      "description": "健康检查。直接返回 {\"success\":true,\"message\":\"pong\"}，用于验证服务是否在线。",
+      "returnType": "object",
+      "parameters": []
+    },
+    {
+      "name": "api/sample",
+      "description": "示例：把 input 透传给 native 层，由 native 拼一个 JSON 字符串返回。展示 Java↔Native 字符串往返链路。",
+      "returnType": "object",
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string",
+          "description": "任意输入字符串，会原样回填到响应 echo 字段",
+          "required": false
+        }
+      ]
+    }
+  ]
+}
